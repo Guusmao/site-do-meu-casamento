@@ -326,6 +326,20 @@ p {
     margin-left: auto;
 }
 
+/* Com o item "Teaser" o menu ganhou mais um link: em telas médias o
+   espaço entre os itens diminui para o menu continuar numa linha só */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .nav-links .nav-link {
+        font-size: 0.86rem;
+    }
+}
+
 @media (min-width: 769px) {
     .navbar-container:not(.scrolled) .navbar-wrapper {
         justify-content: center;
@@ -1781,11 +1795,11 @@ p {
 
     .navbar-wrapper {
         padding: 18px 20px;
-        gap: 18px;
+        gap: 14px;
     }
 
     .nav-links {
-        gap: 20px;
+        gap: 14px;
     }
 
     .hero-title {
