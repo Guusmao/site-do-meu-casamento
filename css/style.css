@@ -649,6 +649,66 @@ p {
 }
 
 /* ==========================================================================
+   SEÇÃO TEASER (VÍDEO)
+   ========================================================================== */
+.teaser-section {
+    padding: 40px 0 100px;
+}
+
+.teaser-video-wrapper {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-right: 30px;
+    padding-bottom: 30px;
+}
+
+.teaser-video {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 15px 40px rgba(143, 168, 200, 0.2);
+    object-fit: cover;
+}
+
+.teaser-video-decoration {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .teaser-section {
+        padding: 24px 0 72px;
+    }
+
+    .teaser-video-wrapper {
+        padding-right: 14px;
+        padding-bottom: 14px;
+    }
+
+    .teaser-video,
+    .teaser-video-decoration {
+        border-radius: var(--radius-md);
+    }
+
+    .teaser-video-decoration {
+        width: calc(100% - 14px);
+        height: calc(100% - 14px);
+    }
+}
+
+/* ==========================================================================
    SEÇÃO DETALHES DO EVENTO
    ========================================================================== */
 .details-section {
