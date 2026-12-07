@@ -326,6 +326,20 @@ p {
     margin-left: auto;
 }
 
+/* Com o item "Teaser" o menu ganhou mais um link: em telas médias o
+   espaço entre os itens diminui para o menu continuar numa linha só */
+@media (min-width: 769px) and (max-width: 1200px) {
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .nav-links .nav-link {
+        font-size: 0.86rem;
+    }
+}
+
 @media (min-width: 769px) {
     .navbar-container:not(.scrolled) .navbar-wrapper {
         justify-content: center;
@@ -646,6 +660,66 @@ p {
     font-size: 0.98rem;
     line-height: 1.7;
     text-align: justify;
+}
+
+/* ==========================================================================
+   SEÇÃO TEASER (VÍDEO)
+   ========================================================================== */
+.teaser-section {
+    padding: 40px 0 100px;
+}
+
+.teaser-video-wrapper {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-right: 30px;
+    padding-bottom: 30px;
+}
+
+.teaser-video {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 15px 40px rgba(143, 168, 200, 0.2);
+    object-fit: cover;
+}
+
+.teaser-video-decoration {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .teaser-section {
+        padding: 24px 0 72px;
+    }
+
+    .teaser-video-wrapper {
+        padding-right: 14px;
+        padding-bottom: 14px;
+    }
+
+    .teaser-video,
+    .teaser-video-decoration {
+        border-radius: var(--radius-md);
+    }
+
+    .teaser-video-decoration {
+        width: calc(100% - 14px);
+        height: calc(100% - 14px);
+    }
 }
 
 /* ==========================================================================
@@ -1721,11 +1795,11 @@ p {
 
     .navbar-wrapper {
         padding: 18px 20px;
-        gap: 18px;
+        gap: 14px;
     }
 
     .nav-links {
-        gap: 20px;
+        gap: 14px;
     }
 
     .hero-title {
