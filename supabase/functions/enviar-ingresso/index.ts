@@ -131,7 +131,7 @@ async function enviarIngressoEvolution(para: string, token: string, qrUrl: strin
 
   // 2) Depois a arte do ingresso (ou o QR simples, se a arte falhar)
   const legenda = legendaIngresso(primeiroNome, nomesVao);
-  const site = (Deno.env.get("SITE_URL") ?? "https://casamento-sarah-e-felipe.vercel.app").replace(/\/+$/, "");
+  const site = (Deno.env.get("SITE_URL") ?? "https://casamentosarahefelipe.com.br").replace(/\/+$/, "");
   const arteUrl = `${site}/api/ingresso?t=${encodeURIComponent(token)}`;
   try {
     return await enviarImagemEvolution(para, arteUrl, legenda);
