@@ -69,7 +69,7 @@ Edite no arquivo `index.html`:
 Edite no arquivo `js/app.js`:
 
 ```javascript
-const weddingDate = new Date('Feb 08, 2027 16:30:00').getTime();
+const weddingDate = new Date('Feb 08, 2027 15:00:00').getTime();
 ```
 
 ### Trocar logo/favicon

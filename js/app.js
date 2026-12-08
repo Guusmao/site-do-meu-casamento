@@ -127,8 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ==========================================================================
        2. CONTAGEM REGRESSIVA
        ========================================================================== */
-    // Data e horário do casamento: 08 de Fevereiro de 2027 às 16:30
-    const weddingDate = new Date('Feb 08, 2027 16:30:00').getTime();
+    // Data e horário do casamento: 08 de Fevereiro de 2027 às 15:00
+    const weddingDate = new Date('Feb 08, 2027 15:00:00').getTime();
 
     const updateCountdown = () => {
         const now = new Date().getTime();

@@ -135,7 +135,7 @@ export default async function handler(req) {
 
         // Local e horário
         h('div', { flexDirection: 'column', alignItems: 'center', marginTop: 40 }, [
-            h('div', { ...sans, fontSize: 30, color: COR.marinho, fontWeight: 500 }, '16h30  ·  Villa Garden Buffet'),
+            h('div', { ...sans, fontSize: 30, color: COR.marinho, fontWeight: 500 }, '15h  ·  Villa Garden Buffet'),
             h('div', { ...sans, fontSize: 24, color: COR.suave, marginTop: 8 }, 'Rua Dr. Rodrigo Codes Sandoval, 76 · Maraponga, Fortaleza'),
             h('div', { ...serif, fontStyle: 'italic', fontSize: 28, color: COR.texto, marginTop: 26 },
                 'Apresente este QR Code na entrada. Contamos com você!'),
