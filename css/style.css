@@ -1089,6 +1089,21 @@ p {
     justify-content: center;
 }
 
+/* Caixa do Pix logo abaixo do botão da lista */
+.registry-pix {
+    max-width: 640px;
+    margin: 48px auto 0;
+    text-align: center;
+}
+
+.registry-pix .pix-title-wrapper {
+    justify-content: center;
+}
+
+.registry-pix .pix-key-wrapper {
+    align-items: center;
+}
+
 .gift-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

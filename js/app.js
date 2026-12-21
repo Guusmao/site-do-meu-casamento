@@ -322,7 +322,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Copiador da chave Pix
     copyPixBtn?.addEventListener('click', () => {
         const keyText = pixKeyField.value;
-        navigator.clipboard.writeText(keyText).then(() => {
+        // Alguns navegadores de celular não têm a API de área de transferência:
+        // nesse caso, seleciona o campo e usa o comando antigo de copiar.
+        const copiar = navigator.clipboard?.writeText
+            ? navigator.clipboard.writeText(keyText)
+            : new Promise((resolve, reject) => {
+                pixKeyField.select();
+                document.execCommand('copy') ? resolve() : reject(new Error('cópia indisponível'));
+            });
+        copiar.then(() => {
             // Exibe confirmação visual de cópia
             pixToast.classList.add('active');
             copyBtnText.textContent = 'Copiado!';
