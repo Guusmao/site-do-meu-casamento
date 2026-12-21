@@ -39,7 +39,7 @@
         rel="stylesheet">
 
     <!-- Arquivo de estilos principal -->
-    <link rel="stylesheet" href="css/style.css?v=20261204a">
+    <link rel="stylesheet" href="css/style.css?v=20261221">
     <link rel="stylesheet" href="css/envelope.css">
 
     <!-- Biblioteca de ícones Lucide -->
@@ -431,6 +431,27 @@
                         Ver Lista de Presentes <i data-lucide="gift" class="btn-icon-right"></i>
                     </a>
                 </div>
+
+                <!-- Pix dos noivos: chave com botão de copiar -->
+                <div class="pix-area-box registry-pix" id="pixContainer">
+                    <div class="pix-title-wrapper">
+                        <i data-lucide="qr-code" class="pix-title-icon"></i>
+                        <h3>Prefere mandar um Pix?</h3>
+                    </div>
+                    <p class="pix-text">Você também pode nos presentear com um Pix de qualquer valor, usando a chave abaixo.</p>
+
+                    <div class="pix-key-wrapper">
+                        <label for="pixKeyField">Chave Pix (e-mail):</label>
+                        <div class="pix-copy-input-group">
+                            <input type="text" id="pixKeyField" class="pix-key-input"
+                                value="felipe_gusmao15@hotmail.com" readonly>
+                            <button class="btn-copy-pix" id="copyPixBtn" type="button" aria-label="Copiar chave Pix">
+                                <i data-lucide="copy" class="btn-icon"></i> <span id="copyBtnText">Copiar</span>
+                            </button>
+                        </div>
+                        <span class="pix-success-toast" id="pixToast" aria-live="polite">Chave Pix copiada com sucesso!</span>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -492,7 +513,7 @@
     </footer>
 
     <!-- Arquivo JavaScript principal -->
-    <script type="module" src="js/app.js?v=20261126"></script>
+    <script type="module" src="js/app.js?v=20261221"></script>
 </body>
 
 </html>
