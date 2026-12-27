@@ -4,6 +4,7 @@
 // assinado do QR Code e chama a função enviar-ingresso (WhatsApp).
 // O ingresso vai para o número digitado no site. Depois da primeira
 // confirmação o número fica travado (só os noivos trocam, direto no banco).
+// Também avisa os noivos pelo robô (função avisar-noivos).
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { assinarToken } from "../_shared/qrToken.ts";
@@ -164,6 +165,17 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({ confirmacao_id: confirmacao.id }),
     }).catch((e) => console.error("Falha ao chamar enviar-ingresso:", e));
     EdgeRuntime.waitUntil(envio);
+
+    // 7) Avisa os noivos pelo robô (também em segundo plano)
+    const aviso = fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/avisar-noivos`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+      },
+      body: JSON.stringify({ confirmacao_id: confirmacao.id, atualizacao: Boolean(anterior) }),
+    }).catch((e) => console.error("Falha ao chamar avisar-noivos:", e));
+    EdgeRuntime.waitUntil(aviso);
 
     return new Response(
       JSON.stringify({
